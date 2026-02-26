@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicios de Lógica</title>
+    <style>
+        body { 
+            font-family: Arial, sans-serif; 
+            background-color: white; 
+            color: black; 
+            padding: 50px;
+            max-width: 800px;
+        }
+        h1 { font-size: 24px; margin-bottom: 40px; text-transform: uppercase; letter-spacing: 1px; }
+        h2 { font-size: 18px; margin-top: 30px; margin-bottom: 10px; font-weight: bold; }
+        button { 
+            background: white; 
+            border: 1px solid black; 
+            color: black; 
+            padding: 8px 16px; 
+            font-family: Arial, sans-serif;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        button:hover { background-color: #f0f0f0; }
+        .res { 
+            margin-top: 10px; 
+            font-size: 15px; 
+            min-height: 1.2em;
+        }
+        hr { border: 0; border-top: 1px solid black; margin: 20px 0; }
+    </style>
+</head>
+<body>
+
+    <h1>Ejercicios de Lógica JS</h1>
+
+    <h2>1. Lanzamiento de dados</h2>
+    <button onclick="dados()">Lanzar dados</button>
+    <div id="r1" class="res"></div>
+    <hr>
+
+    <h2>2. Validador de correo</h2>
+    <button onclick="email()">Comprobar @</button>
+    <div id="r2" class="res"></div>
+    <hr>
+
+    <h2>3. Día de la semana</h2>
+    <button onclick="semana()">¿Es fin de semana?</button>
+    <div id="r3" class="res"></div>
+    <hr>
+
+    <h2>4. Validador de rango (10-20)</h2>
+    <button onclick="rango()">Validar número</button>
+    <div id="r4" class="res"></div>
+    <hr>
+
+    <h2>5. Buscador en array</h2>
+    <button onclick="buscar()">Buscar nombre</button>
+    <div id="r5" class="res"></div>
+    <hr>
+
+    <h2>6. Acumulador</h2>
+    <button onclick="sumar()">Sumar hasta introducir 0</button>
+    <div id="r6" class="res"></div>
+    <hr>
+
+    <h2>7. Inversor de palabras</h2>
+    <button onclick="invertir()">Invertir texto</button>
+    <div id="r7" class="res"></div>
+    <hr>
+
+    <h2>8. Filtrado de pares</h2>
+    <button onclick="pares()">Mostrar pares 1-10 (Alert)</button>
+    <hr>
+
+    <h2>9. Login (3 intentos)</h2>
+    <button onclick="login()">Ingresar clave</button>
+    <div id="r9" class="res"></div>
+    <hr>
+
+    <h2>10. Patrón de asteriscos</h2>
+    <button onclick="patron()">Generar en consola</button>
+    <hr>
+
+    <h2>11. Máximo de una lista</h2>
+    <button onclick="mayor()">Encontrar el mayor</button>
+    <div id="r11" class="res"></div>
+    <hr>
+
+    <h2>12. Contador de letras 'a'</h2>
+    <button onclick="vocales()">Contar 'a'</button>
+    <div id="r12" class="res"></div>
+
+    <script>
+        // 1
+        function dados() {
+            let d1 = Math.floor(Math.random() * 6) + 1;
+            let d2 = Math.floor(Math.random() * 6) + 1;
+            document.getElementById('r1').innerText = "Dados: " + d1 + " y " + d2 + " | Suma: " + (d1+d2);
+        }
+        // 2
+        function email() {
+            let e = prompt("Email:");
+            if(e) document.getElementById('r2').innerText = e.includes("@") ? "Contiene @" : "No contiene @";
+        }
+        // 3
+        function semana() {
+            let d = new Date().getDay();
+            document.getElementById('r3').innerText = (d === 0 || d === 6) ? "Es fin de semana" : "Es día laboral";
+        }
+        // 4
+        function rango() {
+            let n = Number(prompt("Número:"));
+            document.getElementById('r4').innerText = (n >= 10 && n <= 20) ? "Dentro de rango (10-20)" : "Fuera de rango";
+        }
+        // 5
+        function buscar() {
+            let lista = ["Juan", "Ana", "Luis", "Marta", "Pedro"];
+            let b = prompt("Nombre a buscar:");
+            let ok = false;
+            for(let i=0; i<lista.length; i++) { if(lista[i].toLowerCase() === b.toLowerCase()) ok = true; }
+            document.getElementById('r5').innerText = ok ? "Encontrado" : "No encontrado";
+        }
+        // 6
+        function sumar() {
+            let s = 0, n;
+            do {
+                n = Number(prompt("Número (0 para finalizar):"));
+                if(!isNaN(n)) s += n;
+            } while (n !== 0);
+            document.getElementById('r6').innerText = "Total: " + s;
+        }
+        // 7
+        function invertir() {
+            let p = prompt("Palabra:"), inv = "";
+            for(let i = p.length - 1; i >= 0; i--) { inv += p[i]; }
+            document.getElementById('r7').innerText = inv;
+        }
+        // 8
+        function pares() {
+            let arr = [1,2,3,4,5,6,7,8,9,10];
+            for(let x of arr) { if(x % 2 === 0) alert("Par: " + x); }
+        }
+        // 9
+        let lock = false;
+        function login() {
+            if(lock) return alert("Sistema bloqueado.");
+            for(let i=1; i<=3; i++) {
+                if(prompt("Clave (intento " + i + "):") === "1234") {
+                    return document.getElementById('r9').innerText = "Acceso correcto";
+                }
+            }
+            lock = true;
+            document.getElementById('r9').innerText = "BLOQUEADO";
+        }
+        // 10
+        function patron() {
+            let n = parseInt(prompt("Cantidad:"));
+            let l = "";
+            for(let i=0; i<n; i++) l += "*";
+            console.log(l);
+            alert("Resultado en consola (F12)");
+        }
+        // 11
+        function mayor() {
+            let nums = [];
+            for(let i=0; i<5; i++) nums.push(Number(prompt("Nº " + (i+1))));
+            let m = nums[0];
+            for(let i=1; i<nums.length; i++) { if(nums[i] > m) m = nums[i]; }
+            document.getElementById('r11').innerText = "El mayor es: " + m;
+        }
+        // 12
+        function vocales() {
+            let f = prompt("Frase:"), c = 0;
+            for(let i=0; i<f.length; i++) { if(f[i].toLowerCase() === 'a') c++; }
+            document.getElementById('r12').innerText = "Letras 'a' encontradas: " + c;
+        }
+    </script>
+</body>
+</html>
